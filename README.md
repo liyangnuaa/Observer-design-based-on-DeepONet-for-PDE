@@ -132,7 +132,7 @@ $$
 |---|---|---|---|
 | `P` | 201 coefficient samples | 201–64–64–32 | 2–64–64–32 |
 | `delta` | 120 triangular samples of predicted `P` | 120–64–64–32 | 1–64–64–32 |
-| `Lw` | 201 predicted `delta` samples | 201–64–64–66 | 1–64–64–32 |
+| `Lw` | 201 predicted `delta` samples | 201–64–64–32 | 1–64–64–32 |
 
 Both hidden layers use `tanh`; the output layers are linear. Each stage jointly optimizes its Branch and Trunk parameters. The two components of `Lw` share a spatial Trunk: its 66 Branch outputs contain two initial values and two rank-32 coefficient vectors. The implementation evaluates differentiable analytic first and second spatial derivatives, including the coordinate-rescaling factors.
 
