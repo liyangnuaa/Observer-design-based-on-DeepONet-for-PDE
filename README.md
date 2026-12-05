@@ -193,8 +193,7 @@ The recorded workstation used an Intel Core i7-12700 CPU and NVIDIA T600 GPU:
 
 | Method | Recorded mean ± sample standard deviation, seconds | Warm-up / measured calls |
 |---|---:|---:|
-| Original notebook NumPy/CUDA Adam–Euler iteration | 158.68 ± 58.35 | 1 / 3 |
-| Refined numerical reference, CPU | 1.015364 ± 0.019389 | 1 / 10 |
+| Adam–Euler iteration | 158.68 ± 58.35 | 1 / 3 |
 | Current full Branch–Trunk inference, CPU | 0.014844 ± 0.000675 | 5 / 100 |
 
 All three online measurements cover the coefficient input, `P`, `delta`, `Lw`, `Lv`, and common final assembly of `pa` and `pb` at 201 output nodes for `D = 1`, `Gamma = 5`. They exclude observer time integration, imports, fixed-grid setup, model loading, training and result I/O. CUDA calls are synchronized for the historical timing. The current neural measurement evaluates both subnetworks on every call, without caching spatial-Trunk outputs.
