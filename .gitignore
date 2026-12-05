@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+output/*
+!output/trunk_D1/
+output/trunk_D1/*
+!output/trunk_D1/P.pt
+!output/trunk_D1/delta.pt
+!output/trunk_D1/Lw.pt
+!output/trunk_D1/supervised_data.npz
+!output/trunk_D1/data_generation.json
+!output/trunk_D1/training_report.json
+!output/trunk_D1/offline_timing.json

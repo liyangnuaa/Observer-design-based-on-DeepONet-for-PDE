@@ -1,0 +1,30 @@
+[
+  {
+    "D": 0.5,
+    "peak_norm_ratio": 2.2752964727966583,
+    "settling_time_1percent": 8.27,
+    "decay_margin_per_time": 0.7684217237990297,
+    "norm_ratio_at_T": 2.5682285040609463e-13
+  },
+  {
+    "D": 1.0,
+    "peak_norm_ratio": 3.4751507052500985,
+    "settling_time_1percent": 8.68,
+    "decay_margin_per_time": 0.9056548971290818,
+    "norm_ratio_at_T": 4.803912893548002e-15
+  },
+  {
+    "D": 2.0,
+    "peak_norm_ratio": 6.980908542106585,
+    "settling_time_1percent": 13.41,
+    "decay_margin_per_time": 0.4532867130654381,
+    "norm_ratio_at_T": 3.532745947986231e-08
+  },
+  {
+    "D": 3.0,
+    "peak_norm_ratio": 13.815356300767563,
+    "settling_time_1percent": 35.65,
+    "decay_margin_per_time": 0.1893356069464495,
+    "norm_ratio_at_T": 0.005567465383323876
+  }
+]

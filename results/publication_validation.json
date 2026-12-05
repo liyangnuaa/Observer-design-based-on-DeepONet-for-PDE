@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "model_derivatives_and_gradients": "passed trunk/model.py self-test",
+  "fresh_evaluation_reproduces_recorded_errors": true,
+  "absolute_metric_changes": {
+    "P/Linf": 0.0,
+    "P/H1_h": 0.0,
+    "P/W2inf_h": 0.0,
+    "delta/Linf": 0.0,
+    "delta/H1_h": 0.0,
+    "delta/W2inf_h": 0.0,
+    "Lw/Linf": 0.0,
+    "Lw/H1_h": 0.0,
+    "Lw/W2inf_h": 0.0
+  },
+  "all_delay_cases_and_refinement_reproduced": true,
+  "historical_function_extraction_sha256_matches": true,
+  "training_and_resume_smoke_checks": "passed on a separate temporary output directory; cached-label generation cost stays zero",
+  "checkpoint_sha256": {
+    "delta.pt": "b392a74043cad717259be06ae35a3e08ab6f76940dce04c1ac602afdbbd6c3b1",
+    "Lw.pt": "0518655523fe2d6dcca2591b5ae78b0add85496df7bcace75d6bed95c1317bfd",
+    "P.pt": "e8604d6feff51859f71be3a7ca62a258fbd1548d4a1bf1d566ce9b55b520fbf5"
+  },
+  "publication_source_sha256": {
+    "trunk/benchmark.py": "fad927d416355064e323bdb6f3b2f3f6586eab1862d88868de5140111b80f07f",
+    "trunk/evaluate.py": "f87c0260da104facafc999cd7c771148eabc48c5f43ac1598be8084b0aa78d00",
+    "trunk/inference.py": "5a2e36256f21c4601af81954e09d6b952c9e1e6f0e2c8c141bdef9ea7b353eec",
+    "trunk/model.py": "488a5a5846b09846f98e3ca9f58d7eaa23376743b18966f6507d3186e5f3016b",
+    "trunk/refresh_outputs.py": "53e9459086da1f8f93acbc2b725e4812f7f1aa5741d809b470c9a0464a575148",
+    "trunk/train.py": "cc83db716a956a0a5aa64a928795872c67b594d7a37c36ad03f18a427a4f0ec5",
+    "trunk/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerics/delay_experiment.py": "2bb5c01ed912608da6c445f1b26897470c64f60d6b5fc5d3012ed64d6b874df2",
+    "numerics/dynamics.py": "b87930e0e99134503878c25a0d727d50edf6ec5ba0c574ae0b6530dc3379b747",
+    "numerics/errors.py": "3cbda147333ec0683649e939b74597f568bc6fb15be97ae691c5434f0ad570f6",
+    "numerics/error_norms.py": "e73e1f8579db2bf06cc26875c24e6d19f673856ce2f60d1e21ef52750ef2621f",
+    "numerics/gains.py": "f05e04fb1e8f95786e093e68b59887b15c9fcc50040f65fef645b6487f31041e",
+    "numerics/reference.py": "b7684bf6f0ecdef0657c46e230acf7d5d25c3f64e24056e96d3c7c343d791bde",
+    "numerics/__init__.py": "caa507e5c64a4577dfa7df0df9b1a013cce2d99be6fc6048f77ea5bfebef6843",
+    "plotting/figure1.py": "02f218510658cafbeae847b616f4b44ea5c5de212343e6b2f482fa27c2013620",
+    "plotting/__init__.py": "caa507e5c64a4577dfa7df0df9b1a013cce2d99be6fc6048f77ea5bfebef6843",
+    "timing/notebook_iterative_gains.py": "6a1f59bfcad81ffafcf2cd3ffcd758d3c7b70adb1757c8967b74364779eca056",
+    "timing/original_iteration.py": "804fdd77a866076c30491cc397c684014f785f51e5ebbbaf59e477664a05855d",
+    "timing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

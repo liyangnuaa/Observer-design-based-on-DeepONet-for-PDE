@@ -1,0 +1,12 @@
+{
+  "total_seconds": 1392.8821767,
+  "used_cached_data": false,
+  "scope": "Accumulated timers for one fresh reference-label generation and initial/refinement training with validation; excludes model construction and normalization before training timers, interstage predictions, checkpoint I/O, imports, and independent evaluation.",
+  "components": {
+    "data_generation_seconds": 9.818013699999998,
+    "stage_training_seconds": 1383.064163,
+    "total_seconds": 1392.8821767,
+    "scope": "Accumulated timers for one fresh reference-label generation and initial/refinement training with validation; excludes model construction and normalization before training timers, interstage predictions, checkpoint I/O, imports, and independent evaluation.",
+    "labels_cached_this_invocation": true
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "protocol": {
+    "delays": [
+      0.5,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "Gamma": 5.0,
+    "T": 40.0,
+    "dt": 0.001,
+    "dx": 0.005,
+    "sample_dt": 0.01,
+    "neural_policy": "Freeze the new trainable-trunk D=1 P, delta and Lw profiles. Update analytic Lv for each known D; no cross-delay retraining.",
+    "numerical_policy": "Corrected solve_reference(gamma=5,n=200,refinement=8,delay=D): characteristic Goursat, Volterra quadrature, DOP853/least_squares iterative shooting.",
+    "px_policy": "For each D, use reference Lv(0) to place ODE poles at -1.5,-1.0; share px between reference and neural cases.",
+    "gain_assembly": "assemble_gains, independently checked by rowwise trapezoidal quadrature on [0,x_i].",
+    "dynamics": "ErrorDynamics, float64 semi-implicit update and upwind transport, same initial conditions in both methods.",
+    "settling_definition": "First sampled time after the final value exceeding 1% of the initial combined norm, if reached within [0,40]; otherwise null.",
+    "margin_definition": "-log(rho(B_D))/dt of the implemented discrete system, not a certified PDE stability margin.",
+    "refinement": "D=3: halve dt to .0005; then halve dx to .0025 at dt=.0005, linearly interpolating the same assembled pa,pb. No gain reconstruction at the refined dynamics grid.",
+    "internal_method_key_note": "The helper key 'traditional' denotes the corrected numerical reference, not the historical Adam/Euler result."
+  },
+  "model_inputs": {
+    "data_generation.json": {
+      "bytes": 136,
+      "sha256": "3083341d5f755416d7b880701660287755593f7f06c4c5b293e098b8a20b7c6f"
+    },
+    "delta.pt": {
+      "bytes": 194345,
+      "sha256": "b392a74043cad717259be06ae35a3e08ab6f76940dce04c1ac602afdbbd6c3b1"
+    },
+    "Lw.pt": {
+      "bytes": 255529,
+      "sha256": "0518655523fe2d6dcca2591b5ae78b0add85496df7bcace75d6bed95c1317bfd"
+    },
+    "offline_timing.json": {
+      "bytes": 632,
+      "sha256": "86c3af2c65c240e346189e8d4192124e3ae61578cba2439c9c5254c1ea12b08d"
+    },
+    "P.pt": {
+      "bytes": 245865,
+      "sha256": "e8604d6feff51859f71be3a7ca62a258fbd1548d4a1bf1d566ce9b55b520fbf5"
+    },
+    "prediction_D1.npz": {
+      "bytes": 166346,
+      "sha256": "0ef963e903e69d0f35d1d46f23c9b053fe5f54ab6d2bf435392ff6ca14536955"
+    },
+    "reference_D1_final.npz": {
+      "bytes": 956957,
+      "sha256": "1dc7e1f46f8f0ea4764dd27557b44fd55d6c60621f3edd050c535d6dbf84d876"
+    },
+    "report.json": {
+      "bytes": 249377,
+      "sha256": "48957b07d9ffeefaa71dbc2697537d933f9556529caf4a650bd47e1e5489bb6f"
+    },
+    "supervised_data.npz": {
+      "bytes": 7556069,
+      "sha256": "13775b01228452223ebf24dbc63fb50ba96f8b7a3c7df154b3bb3930257ccbdd"
+    },
+    "training_report.json": {
+      "bytes": 218939,
+      "sha256": "33a8477f45a214c77893e73592d2df074afbed632bcae13aba86ef1afea4d1a8"
+    },
+    "trajectory_deeponet.npz": {
+      "bytes": 6294448,
+      "sha256": "df8b9220468165f684f08f6b14cb3e418e199956a09008406c856defc2c1f437"
+    },
+    "trajectory_reference.npz": {
+      "bytes": 6295201,
+      "sha256": "7afcc9026895d803d69a32a1492158428ed6dd1450b626562570fb04f7601aea"
+    }
+  },
+  "cases": {
+    "0.5": {
+      "px": [
+        5.6683295860130265,
+        -3.0274559984264524
+      ],
+      "placed_reference_ode_poles": [
+        -1.500000000000096,
+        -0.9999999999999021
+      ],
+      "frozen_Lw_relative_L2_error": 0.3145536623089121,
+      "frozen_Lw_max_abs_error": 0.07471465428679808,
+      "quadrature_checks": {
+        "traditional_rowwise_quadrature_max_abs_difference": 6.938893903907228e-18,
+        "deeponet_frozen_rowwise_quadrature_max_abs_difference": 8.673617379884035e-19
+      },
+      "methods": {
+        "traditional": {
+          "norm_ratio_at_T": 1.4294880149725354e-16,
+          "norm_ratio_at_30": 2.645151311935745e-12,
+          "peak_norm_ratio": 2.271801583890172,
+          "peak_time": 0.27,
+          "settling_time_1percent": 7.54,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9990179073305473,
+          "decay_margin_per_time": 0.9825752384359139,
+          "dominant_multiplier_real": 0.9990179073305473,
+          "dominant_multiplier_imag": 0.0,
+          "positive_discrete_margin": true
+        },
+        "deeponet_frozen": {
+          "norm_ratio_at_T": 2.5682285040609463e-13,
+          "norm_ratio_at_30": 5.582732333544408e-10,
+          "peak_norm_ratio": 2.2752964727966583,
+          "peak_time": 0.27,
+          "settling_time_1percent": 8.27,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9992318734365664,
+          "decay_margin_per_time": 0.7684217237990297,
+          "dominant_multiplier_real": 0.9992318734365664,
+          "dominant_multiplier_imag": 0.0,
+          "positive_discrete_margin": true
+        }
+      }
+    },
+    "1.0": {
+      "px": [
+        7.326038013339998,
+        -3.5504080511614107
+      ],
+      "placed_reference_ode_poles": [
+        -1.4999999999998863,
+        -1.000000000000111
+      ],
+      "frozen_Lw_relative_L2_error": 0.0003687836712416765,
+      "frozen_Lw_max_abs_error": 5.7615861720872186e-05,
+      "quadrature_checks": {
+        "traditional_rowwise_quadrature_max_abs_difference": 6.938893903907228e-18,
+        "deeponet_frozen_rowwise_quadrature_max_abs_difference": 1.3877787807814457e-17
+      },
+      "methods": {
+        "traditional": {
+          "norm_ratio_at_T": 4.8892476440672145e-15,
+          "norm_ratio_at_30": 4.170570075623315e-11,
+          "peak_norm_ratio": 3.475169149547712,
+          "peak_time": 0.37,
+          "settling_time_1percent": 8.69,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9990952740442673,
+          "decay_margin_per_time": 0.9051354672759223,
+          "dominant_multiplier_real": 0.9990952740442673,
+          "dominant_multiplier_imag": 0.0,
+          "positive_discrete_margin": true
+        },
+        "deeponet_frozen": {
+          "norm_ratio_at_T": 4.803912893548002e-15,
+          "norm_ratio_at_30": 4.1191192529532147e-11,
+          "peak_norm_ratio": 3.4751507052500985,
+          "peak_time": 0.37,
+          "settling_time_1percent": 8.68,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9990947550844906,
+          "decay_margin_per_time": 0.9056548971290818,
+          "dominant_multiplier_real": 0.9990947550844906,
+          "dominant_multiplier_imag": 0.0,
+          "positive_discrete_margin": true
+        }
+      }
+    },
+    "2.0": {
+      "px": [
+        12.18767691224639,
+        -4.516632281670332
+      ],
+      "placed_reference_ode_poles": [
+        -1.4999999999999947,
+        -1.0000000000000044
+      ],
+      "frozen_Lw_relative_L2_error": 1.1180987094327124,
+      "frozen_Lw_max_abs_error": 0.08817210913992181,
+      "quadrature_checks": {
+        "traditional_rowwise_quadrature_max_abs_difference": 1.3877787807814457e-17,
+        "deeponet_frozen_rowwise_quadrature_max_abs_difference": 5.551115123125783e-17
+      },
+      "methods": {
+        "traditional": {
+          "norm_ratio_at_T": 9.631045644249787e-10,
+          "norm_ratio_at_30": 3.6646513015079594e-07,
+          "peak_norm_ratio": 6.9975376251531545,
+          "peak_time": 0.46,
+          "settling_time_1percent": 12.81,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9994060268054614,
+          "decay_margin_per_time": 0.5941496664996955,
+          "dominant_multiplier_real": 0.9994060268054614,
+          "dominant_multiplier_imag": 0.0,
+          "positive_discrete_margin": true
+        },
+        "deeponet_frozen": {
+          "norm_ratio_at_T": 3.532745947986231e-08,
+          "norm_ratio_at_30": 1.9852290166961912e-05,
+          "peak_norm_ratio": 6.980908542106585,
+          "peak_time": 0.45,
+          "settling_time_1percent": 13.41,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9995468160058357,
+          "decay_margin_per_time": 0.4532867130654381,
+          "dominant_multiplier_real": 0.9995467020218249,
+          "dominant_multiplier_imag": 0.00047735175410078593,
+          "positive_discrete_margin": true
+        }
+      }
+    },
+    "3.0": {
+      "px": [
+        20.20316437533284,
+        -4.687717909549832
+      ],
+      "placed_reference_ode_poles": [
+        -1.4999999999999734,
+        -1.000000000000026
+      ],
+      "frozen_Lw_relative_L2_error": 3.471715157678755,
+      "frozen_Lw_max_abs_error": 0.1314081789728152,
+      "quadrature_checks": {
+        "traditional_rowwise_quadrature_max_abs_difference": 6.938893903907228e-18,
+        "deeponet_frozen_rowwise_quadrature_max_abs_difference": 2.220446049250313e-16
+      },
+      "methods": {
+        "traditional": {
+          "norm_ratio_at_T": 5.6786542675248334e-05,
+          "norm_ratio_at_30": 0.0012537205415038147,
+          "peak_norm_ratio": 13.833122625468672,
+          "peak_time": 0.49,
+          "settling_time_1percent": 23.29,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9996906047654209,
+          "decay_margin_per_time": 0.3094431071592787,
+          "dominant_multiplier_real": 0.9996906047654209,
+          "dominant_multiplier_imag": 0.0,
+          "positive_discrete_margin": true
+        },
+        "deeponet_frozen": {
+          "norm_ratio_at_T": 0.005567465383323876,
+          "norm_ratio_at_30": 0.016037881153609487,
+          "peak_norm_ratio": 13.815356300767563,
+          "peak_time": 0.48,
+          "settling_time_1percent": 35.65,
+          "settling_observed_within_window": true,
+          "spectral_radius": 0.9998106823159084,
+          "decay_margin_per_time": 0.1893356069464495,
+          "dominant_multiplier_real": 0.9998105966884674,
+          "dominant_multiplier_imag": 0.00041379034927313915,
+          "positive_discrete_margin": true
+        }
+      }
+    }
+  },
+  "validation": {
+    "traditional_D3_half_dt_relative_curve_change": {
+      "u_H1": 0.0018821912338744492,
+      "v_L2": 0.0007544210273694895,
+      "X_l2": 0.0006744889031480468
+    },
+    "traditional_D3_half_dt_metrics": {
+      "norm_ratio_at_T": 5.6842898706426446e-05,
+      "norm_ratio_at_30": 0.0012546780660665454,
+      "peak_norm_ratio": 13.824347134242714,
+      "peak_time": 0.49,
+      "settling_time_1percent": 23.29,
+      "settling_observed_within_window": true,
+      "spectral_radius": 0.9998453016179123,
+      "decay_margin_per_time": 0.3094206982332327,
+      "dominant_multiplier_real": 0.9998453016179123,
+      "dominant_multiplier_imag": 0.0,
+      "positive_discrete_margin": true
+    },
+    "traditional_D3_half_dt_below_3percent": true,
+    "traditional_D3_half_dx_relative_curve_change": {
+      "u_H1": 0.008396432365167818,
+      "v_L2": 0.06250439612866225,
+      "X_l2": 0.06874246607246477
+    },
+    "traditional_D3_half_dx_metrics": {
+      "norm_ratio_at_T": 1.284185815272106e-06,
+      "norm_ratio_at_30": 8.237032901234265e-05,
+      "peak_norm_ratio": 13.829571324293044,
+      "peak_time": 0.49,
+      "settling_time_1percent": 18.47,
+      "settling_observed_within_window": true,
+      "spectral_radius": 0.9997919667963575,
+      "decay_margin_per_time": 0.4161096911018788,
+      "dominant_multiplier_real": 0.9997919667963575,
+      "dominant_multiplier_imag": 0.0,
+      "positive_discrete_margin": true
+    },
+    "traditional_D3_half_dx_below_15percent": true,
+    "deeponet_frozen_D3_half_dt_relative_curve_change": {
+      "u_H1": 0.0018622645768646396,
+      "v_L2": 0.0015258422578717542,
+      "X_l2": 0.0012622339600842057
+    },
+    "deeponet_frozen_D3_half_dt_metrics": {
+      "norm_ratio_at_T": 0.005525517419316854,
+      "norm_ratio_at_30": 0.016217058452750486,
+      "peak_norm_ratio": 13.806619362151652,
+      "peak_time": 0.48,
+      "settling_time_1percent": 35.660000000000004,
+      "settling_observed_within_window": true,
+      "spectral_radius": 0.9999053181029426,
+      "decay_margin_per_time": 0.18937275934235875,
+      "dominant_multiplier_real": 0.9999052966955144,
+      "dominant_multiplier_imag": 0.00020690771391447058,
+      "positive_discrete_margin": true
+    },
+    "deeponet_frozen_D3_half_dt_below_3percent": true,
+    "deeponet_frozen_D3_half_dx_relative_curve_change": {
+      "u_H1": 0.0576610007339242,
+      "v_L2": 0.06962255000768823,
+      "X_l2": 0.08063623846265874
+    },
+    "deeponet_frozen_D3_half_dx_metrics": {
+      "norm_ratio_at_T": 0.017203315193058788,
+      "norm_ratio_at_30": 0.03238478505495013,
+      "peak_norm_ratio": 13.8120415166703,
+      "peak_time": 0.48,
+      "settling_time_1percent": null,
+      "settling_observed_within_window": false,
+      "spectral_radius": 0.9999176619686385,
+      "decay_margin_per_time": 0.16468284264654293,
+      "dominant_multiplier_real": 0.9999176383464117,
+      "dominant_multiplier_imag": 0.00021734894323665897,
+      "positive_discrete_margin": true
+    },
+    "deeponet_frozen_D3_half_dx_below_15percent": true,
+    "model_inputs_unchanged": true,
+    "all_tested_frozen_cases_have_positive_discrete_margin": true
+  },
+  "source_files": {
+    "trunk\\benchmark.py": {
+      "bytes": 6791,
+      "sha256": "592f75ec2984a2eca10dc0cd6d3cd286e66160d1e718e2a5ed791905b1d6010e"
+    },
+    "trunk\\evaluate.py": {
+      "bytes": 3897,
+      "sha256": "37b50a3b9578f8a1321b33500cc3b72ea9a0d2d07edd3b19d50f7d680356867c"
+    },
+    "trunk\\inference.py": {
+      "bytes": 2325,
+      "sha256": "a027d1464f2ef139003309819622a27f4f63abee881b03288b4d52055a6e7ea1"
+    },
+    "trunk\\make_notebook.py": {
+      "bytes": 2823,
+      "sha256": "a3f166c00b811083bcc62b4c8f5cbf1505a1287e8b1121d62849482f10c8f2f2"
+    },
+    "trunk\\model.py": {
+      "bytes": 16305,
+      "sha256": "32d4537b66904d62234bd0c85329f142d6d00b7294cd6000264a2af99c03912f"
+    },
+    "trunk\\package_results.py": {
+      "bytes": 6036,
+      "sha256": "39db406553e13a1dcde18d58f72b954aa956b1ab005d55e7400543be36866570"
+    },
+    "trunk\\refresh_manuscript.py": {
+      "bytes": 29930,
+      "sha256": "c924a29792375f6431d6977598a3d061a57efb3cc685f801944490fdee6f9f84"
+    },
+    "trunk\\refresh_outputs.py": {
+      "bytes": 17030,
+      "sha256": "55b7853af05d06692c6bd9aee8b8ea728c86a37d01cfe714734256da86bff985"
+    },
+    "trunk\\train.py": {
+      "bytes": 12567,
+      "sha256": "189581cfb5c3c36a49534242468c11e418ca068ff65b53e14069b55fab0f254e"
+    },
+    "improved\\reference.py": {
+      "bytes": 9612,
+      "sha256": "a3beca80c7f28749dd809bfb969f299bdb947f3647936db61643cabd7de4c9cc"
+    },
+    "improved\\refresh_delay.py": {
+      "bytes": 18175,
+      "sha256": "a88155962f18c18c61a5f866ddb79c1afea6e62dc3626b125952512e2414f33c"
+    },
+    "delay\\delay_dynamics.py": {
+      "bytes": 2983,
+      "sha256": "0884aaa3cdb6b9102f74f0e087f36c2d01ddb09a4a58dfe4a510cf36d4c3ee41"
+    },
+    "timing\\traditional_gains.py": {
+      "bytes": 4485,
+      "sha256": "35b22b30ce48bccdb94ebfa966b656931ddc323398ca3198b924aae434667aad"
+    },
+    "revision\\plot_figure1.py": {
+      "bytes": 11015,
+      "sha256": "b9b41aad12cff290d68734e28a8d461471e31042f3a025b65bb0559f3e60ee38"
+    },
+    "revision\\observer_error_norms.py": {
+      "bytes": 2576,
+      "sha256": "00d6d3e4b6b2f5a7913227cfd7cae7deeb895f1f4931fb29d4edbfa91916afa0"
+    },
+    "approximation\\compute_d1_errors.py": {
+      "bytes": 11718,
+      "sha256": "22e753670013d050ec2dedd98848b678a53d402c5fb6c5e659bc56b4df3656f8"
+    }
+  },
+  "elapsed_seconds": 55.4477103,
+  "figure_validation": {
+    "margin_axis_limits": [
+      -0.08843177145923224,
+      1.071007009895146
+    ],
+    "zero_and_all_negative_margins_included": true,
+    "trajectory_smoothing_or_clipping": false
+  },
+  "visual_validation": "Pending visual PDF/PNG inspection after execution."
+}

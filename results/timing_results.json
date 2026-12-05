@@ -1,0 +1,306 @@
+{
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+    "gpu": "NVIDIA T600",
+    "os": "Windows-10-10.0.26200-SP0"
+  },
+  "versions": {
+    "python": "3.9.21",
+    "numpy": "2.0.1",
+    "scipy": "1.13.1",
+    "torch": "2.5.1"
+  },
+  "protocol": {
+    "D": 1,
+    "Gamma": 5,
+    "output_points": 201,
+    "cpu_threads": 1,
+    "scope": "Input coefficient, P, delta, Lw, Lv and common final pa,pb assembly; no observer time integration.",
+    "excluded": "Imports, fixed grid setup, model/basis loading, training, console and result I/O.",
+    "historical": "Original NumPy 2001-point kernel/Volterra plus CUDA Adam/Euler shooting, lr=.1, weight_decay=1e-8, max_iter=10000, loss_threshold=1e-7; 1 warmup and 3 repeats.",
+    "reference": "CPU float64 characteristic-cell/Volterra reference, 1600 internal intervals, DOP853 and iterative least_squares; 1 warmup and 10 repeats.",
+    "neural": "CPU float64 three trainable Branch/Trunk operators with full uncached coordinate-network evaluation; 5 warmups and 100 repeats.",
+    "note": "Same machine/output grid and gain assembly, different algorithms and hardware paths; timings are not an accuracy-matched algorithm-only speedup."
+  },
+  "notebook_sha256": "319916ef27d780cc47377d7941b62dd4d0842fec0158723b8f42547db6bfe453",
+  "definitions_sha256": "50451cf3a8c3c417101a19a334af13dc6ef264b32b23598a26f8e10107360e63",
+  "public_definitions_identical": true,
+  "iteration_runs": [
+    {
+      "run": "warmup",
+      "seconds": 191.0303629,
+      "updates": 427,
+      "post_update_boundary_loss": 9.104994995108548e-08
+    },
+    {
+      "run": "repeat_1",
+      "seconds": 183.64504060000002,
+      "updates": 427,
+      "post_update_boundary_loss": 9.104994995108548e-08
+    },
+    {
+      "run": "repeat_2",
+      "seconds": 200.39031870000002,
+      "updates": 427,
+      "post_update_boundary_loss": 9.104994995108548e-08
+    },
+    {
+      "run": "repeat_3",
+      "seconds": 92.00279069999999,
+      "updates": 427,
+      "post_update_boundary_loss": 9.104994995108548e-08
+    }
+  ],
+  "timings": {
+    "notebook_adam_cuda": {
+      "mean_s": 158.67938333333333,
+      "std_s": 58.34746857024046,
+      "median_s": 183.64504060000002,
+      "samples_s": [
+        183.64504060000002,
+        200.39031870000002,
+        92.00279069999999
+      ]
+    },
+    "new_reference_cpu": {
+      "mean_s": 1.0153641900000365,
+      "std_s": 0.019389363277990825,
+      "median_s": 1.0113255500000378,
+      "samples_s": [
+        1.0642429000000675,
+        1.019021500000008,
+        1.017241100000092,
+        1.0007619000000432,
+        1.0221291000000292,
+        1.0130784000000403,
+        1.0070195000000695,
+        1.0095727000000352,
+        1.0091046999999662,
+        0.991470100000015
+      ]
+    },
+    "new_neural_cpu": {
+      "mean_s": 0.014844473999996808,
+      "std_s": 0.0006745770175859194,
+      "median_s": 0.014727900000025329,
+      "samples_s": [
+        0.014997800000060124,
+        0.014786500000013802,
+        0.01418100000000777,
+        0.015465299999959825,
+        0.014653500000008535,
+        0.014366999999992913,
+        0.014519800000016403,
+        0.015005900000005568,
+        0.014733999999975822,
+        0.014327799999932722,
+        0.01459439999996448,
+        0.014218400000004294,
+        0.014808099999982005,
+        0.014068199999996978,
+        0.014387499999997999,
+        0.014662899999962065,
+        0.013975299999970048,
+        0.014084600000046521,
+        0.014476199999990058,
+        0.014817399999969894,
+        0.013953799999967487,
+        0.014705900000080874,
+        0.014074000000050546,
+        0.013750400000049012,
+        0.01398899999992409,
+        0.014642099999946367,
+        0.014932200000089324,
+        0.014042599999925187,
+        0.014601299999981165,
+        0.014263899999946261,
+        0.014546499999937623,
+        0.014792399999919326,
+        0.015410900000006222,
+        0.01607909999995627,
+        0.015191599999980099,
+        0.014763099999981932,
+        0.015245100000015555,
+        0.01565749999997479,
+        0.01530800000000454,
+        0.01462170000002061,
+        0.015114600000060818,
+        0.014946699999995872,
+        0.015490300000010393,
+        0.014179199999944103,
+        0.015032099999984894,
+        0.014548799999943185,
+        0.01435130000004392,
+        0.014368399999966641,
+        0.015579000000002452,
+        0.016728499999999258,
+        0.01650649999999132,
+        0.016906700000049568,
+        0.01639860000000226,
+        0.017321300000048723,
+        0.01602879999995821,
+        0.015493999999989683,
+        0.014931799999999384,
+        0.01455939999993916,
+        0.015216900000041278,
+        0.014869999999973516,
+        0.01445339999997941,
+        0.014263700000014978,
+        0.014921899999990273,
+        0.014634400000090864,
+        0.014260799999988194,
+        0.014692900000000009,
+        0.014721800000074836,
+        0.014491300000031515,
+        0.014087099999983366,
+        0.01508169999999609,
+        0.013966699999969023,
+        0.015050999999971282,
+        0.014997900000025766,
+        0.015531000000009954,
+        0.014387100000021746,
+        0.013914399999976013,
+        0.016149499999983163,
+        0.015280100000040875,
+        0.014638800000057017,
+        0.014947900000038317,
+        0.01418269999999211,
+        0.015046600000005128,
+        0.015148299999964365,
+        0.014548600000011902,
+        0.014407499999947504,
+        0.014388499999995474,
+        0.015013199999998506,
+        0.014362300000016148,
+        0.015307300000017676,
+        0.015116799999987052,
+        0.014947599999914019,
+        0.013853900000071917,
+        0.015264699999988807,
+        0.015042200000038974,
+        0.015142200000013872,
+        0.014595099999951344,
+        0.015620199999943907,
+        0.014685900000017682,
+        0.014761199999952623,
+        0.014263600000049337
+      ]
+    }
+  },
+  "reference_shooting": {
+    "method": "DOP853 plus iterative least_squares, float64; not historical Adam/Euler",
+    "initial": [
+      0.09800370861127358,
+      0.17374636998833748
+    ],
+    "nfev": 2,
+    "calls": [
+      {
+        "initial": [
+          0.1,
+          0.2
+        ],
+        "right_boundary_norm": 0.018999067674146438,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.09999394454554761,
+          0.2
+        ],
+        "right_boundary_norm": 0.01899850345185717,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.1000060554544524,
+          0.2
+        ],
+        "right_boundary_norm": 0.018999632735272956,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.1,
+          0.19999394454554761
+        ],
+        "right_boundary_norm": 0.018994728436646572,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.1,
+          0.2000060554544524
+        ],
+        "right_boundary_norm": 0.019003406916496372,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.09800370861127358,
+          0.17374636998833748
+        ],
+        "right_boundary_norm": 2.074658794662339e-13,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.09799765315682119,
+          0.17374636998833748
+        ],
+        "right_boundary_norm": 4.031866241514114e-06,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.09800976406572598,
+          0.17374636998833748
+        ],
+        "right_boundary_norm": 4.031866133957789e-06,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.09800370861127358,
+          0.17374031453388508
+        ],
+        "right_boundary_norm": 4.34984459287743e-06,
+        "integration_rhs_evaluations": 110
+      },
+      {
+        "initial": [
+          0.09800370861127358,
+          0.17375242544278988
+        ],
+        "right_boundary_norm": 4.349844984938264e-06,
+        "integration_rhs_evaluations": 110
+      }
+    ],
+    "final_right_boundary_norm": 2.074658794662339e-13,
+    "boundary_identity_residual": 0.0
+  },
+  "one_time_model_and_basis_setup_s": 0.020035600000028353,
+  "offline": {
+    "total_seconds": 1392.8821767,
+    "used_cached_data": false,
+    "scope": "Accumulated timers for one fresh reference-label generation and initial/refinement training with validation; excludes model construction and normalization before training timers, interstage predictions, checkpoint I/O, imports, and independent evaluation.",
+    "components": {
+      "data_generation_seconds": 9.818013699999998,
+      "stage_training_seconds": 1383.064163,
+      "total_seconds": 1392.8821767,
+      "scope": "Accumulated timers for one fresh reference-label generation and initial/refinement training with validation; excludes model construction and normalization before training timers, interstage predictions, checkpoint I/O, imports, and independent evaluation.",
+      "labels_cached_this_invocation": true
+    }
+  },
+  "break_even_evaluations": {
+    "notebook_adam_cuda": 9,
+    "new_reference_cpu": 1393
+  },
+  "source_sha256": {
+    "trunk\\benchmark.py": "592f75ec2984a2eca10dc0cd6d3cd286e66160d1e718e2a5ed791905b1d6010e",
+    "improved\\reference.py": "a3beca80c7f28749dd809bfb969f299bdb947f3647936db61643cabd7de4c9cc",
+    "trunk\\inference.py": "a027d1464f2ef139003309819622a27f4f63abee881b03288b4d52055a6e7ea1",
+    "trunk\\model.py": "32d4537b66904d62234bd0c85329f142d6d00b7294cd6000264a2af99c03912f",
+    "timing\\notebook_iterative_gains.py": "6c9e0f7076998bdb2b4a1dc6c62f717dea97fe5d9e80556fc94a1f8ab673c2c4"
+  }
+}
